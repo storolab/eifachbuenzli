@@ -6,7 +6,7 @@ window.STOROLAB = {
   pakete: [
     { name: "Clip",               knopf: "CHF 150",    preis: "CHF 150",    zusatz: "Einführungspreis für die ersten 5 Aufträge, danach CHF 250", drin: "15 bis 30 Sekunden, eigene Idee, Entwurf und eine Überarbeitung" },
     { name: "Clip + personalisierter Song",      knopf: "CHF 390",    preis: "CHF 390",    zusatz: "", drin: "Alles vom Clip, dazu ein persönliches Lied auf Mundart" },
-    { name: "Firmen und Beizen",  knopf: "ab CHF 490", preis: "ab CHF 490", zusatz: "", drin: "Alles vom Clip, dazu die Nutzung für eure Werbung" }
+    { name: "Firmen", knopf: "auf Anfrage", preis: "Auf Anfrage", zusatz: "", drin: "Alles vom Clip, dazu die Nutzung für eure Werbung" }
   ],
   instagram: "eifachbuenzli",
   // Beispielvideos vom Instagram-Kanal. "reel" ist der Teil aus dem Link: instagram.com/reel/HIER/
