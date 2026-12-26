@@ -49,19 +49,22 @@ addEventListener("resize", lachen);
 uhr(); lachen(); document.fonts.load("800 40px Anybody").then(() => requestAnimationFrame(lachen));
 setInterval(uhr, 20000);
 
-// Videos: Datei, sobald eine eingetragen ist, sonst Testbild
-const farben = [["#ffc62b", "#ffb9d3", "#f3201a", "#08704e", "#6b3df0"], ["#ffc62b", "#f3201a", "#ffb9d3", "#fff", "#08704e"], ["#6b3df0", "#ffb9d3", "#fff", "#ffc62b", "#f3201a"], ["#08704e", "#ffc62b", "#f3201a", "#ffb9d3", "#6b3df0"]];
-K.beispiele.forEach((b, i) => {
-  const f = document.createElement("figure"), r = document.createElement("div"), c = document.createElement("figcaption"), h = document.createElement("h3"), p = document.createElement("p");
-  f.className = "film";
-  if (b.datei) {
-    const v = document.createElement("video");
-    v.src = b.datei; v.controls = true; v.playsInline = true; v.preload = "metadata"; v.setAttribute("aria-label", b.titel);
-    v.addEventListener("play", () => document.querySelectorAll("video").forEach(o => o !== v && o.pause()));
-    r.append(v);
-  } else r.innerHTML = `<div class="balken">${farben[i % 4].map(x => `<i style="background:${x}"></i>`).join("")}</div><div class="pause">Sendepause<small>Hier läuft bald ein Video</small></div>`;
-  h.textContent = b.titel; p.textContent = b.text; c.append(h, p); f.append(r, c); $("strip").append(f);
+// Videos: Titelbild liegt bei uns, Instagram wird erst nach dem Klick geladen
+const film = $("film"), igLink = id => `https://www.instagram.com/reel/${id}/`;
+document.querySelectorAll(".ig").forEach(a => { a.href = `https://www.instagram.com/${K.instagram}/`; });
+K.beispiele.forEach(b => {
+  const k = document.createElement("button"), r = document.createElement("span"), i = document.createElement("img"), t = document.createElement("strong");
+  k.className = "film"; k.type = "button"; r.className = "bild"; i.src = `bilder/${b.reel}.jpg`; i.alt = ""; i.loading = "lazy"; t.textContent = b.titel;
+  k.setAttribute("aria-label", `Video abspielen: ${b.titel}`); r.append(i); k.append(r, t); $("strip").append(k);
+  k.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = igLink(b.reel) + "embed/"; f.title = b.titel; f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen = true;
+    $("film-titel").textContent = b.titel; $("film-link").href = igLink(b.reel); $("rahmen").replaceChildren(f); film.showModal();
+  });
 });
+film.addEventListener("close", () => $("rahmen").replaceChildren());
+film.addEventListener("click", e => { if (e.target === film) film.close(); });
+$("film-zu").addEventListener("click", () => film.close());
 $("strip").addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === $("strip")) { e.preventDefault(); $("strip").scrollBy({ left: d * 340, behavior: "smooth" }); } });
 
 // Preis

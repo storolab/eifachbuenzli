@@ -5,12 +5,15 @@ window.STOROLAB = {
     name: "",
     adresse: ""
   },
-  // Video einbauen: Datei (Hochformat 9:16) in den Ordner "videos" legen und bei "datei" eintragen, z.B. "videos/verein.mp4"
-  // Du kannst beliebig viele Beispiele ergänzen oder löschen.
+  instagram: "eifachbuenzli",
+  // Beispielvideos vom Instagram-Kanal. "reel" ist der Teil aus dem Link: instagram.com/reel/HIER/
+  // Titelbild in den Ordner "bilder" legen, Name = reel + ".jpg". Reihenfolge und Anzahl sind frei.
   beispiele: [
-    { datei: "", titel: "Verein",     text: "Chränzli, Turnfest oder Generalversammlung" },
-    { datei: "", titel: "Beiz",       text: "Eröffnung, Jubiläum oder neue Karte" },
-    { datei: "", titel: "Hochzeit",   text: "Einladung oder Überraschung am Fest" },
-    { datei: "", titel: "Geburtstag", text: "Für alle, die schon alles haben" }
+    { reel: "DhGLT79R6Kh", titel: "Gemeindeversammlung" },
+    { reel: "Dhaoi-5hIY5", titel: "In der Beiz" },
+    { reel: "DcMmVE7RB5x", titel: "Auf dem Balkon" },
+    { reel: "DhNJ0iihZqd", titel: "Beim Schneeschaufeln" },
+    { reel: "DhF7K-JRBjX", titel: "Auf dem Dorfplatz" },
+    { reel: "DhLZ2LWRF-z", titel: "In den Nachrichten" }
   ]
 };

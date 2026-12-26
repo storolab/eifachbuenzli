@@ -11,5 +11,6 @@ Statische Website, kein Build nötig.
 - `index.html`: Texte und Preise
 
 ## Video einbauen
-MP4 (H.264, Hochformat 9:16) in den Ordner `videos` legen und den Dateinamen in `config.js` bei `datei` eintragen.
-Beim Hochladen im Browser sind höchstens 25 MB pro Datei erlaubt.
+1. Auf Instagram den Link des Reels kopieren. Der Teil nach `/reel/` ist die Kennung.
+2. Titelbild als `KENNUNG.jpg` in den Ordner `bilder` legen.
+3. In `config.js` bei `beispiele` eine Zeile mit `reel` und `titel` ergänzen.
