@@ -82,8 +82,32 @@ zeigePaket(0);
 
 // Anfrage: geht über den Formulardienst an uns. Ohne Key oder bei einem Fehler lässt sich der Text kopieren.
 if (K.formularKey) $("senden").textContent = "Anfrage senden";
+
+// Captcha: hCaptcha wird erst geladen, wenn jemand das Formular benutzt
+let captcha = null, captchaStand = "";
+const ladeCaptcha = () => {
+  if (captchaStand || !K.formularKey) return;
+  captchaStand = "lädt"; $("captcha").textContent = "Captcha wird geladen …";
+  window.captchaBereit = () => {
+    $("captcha").textContent = "";
+    captcha = hcaptcha.render("captcha", { sitekey: K.captchaKey, callback: () => { $("ok").textContent = ""; } });
+    captchaStand = "bereit";
+  };
+  const s = document.createElement("script");
+  s.src = "https://js.hcaptcha.com/1/api.js?onload=captchaBereit&render=explicit&hl=de"; s.async = true;
+  s.onerror = () => { captchaStand = ""; s.remove(); $("captcha").textContent = "Das Captcha konnte nicht geladen werden. Prüft euren Werbeblocker oder schreibt uns direkt per E-Mail, die Adresse steht ganz unten."; };
+  document.head.append(s);
+};
+$("af").addEventListener("focusin", ladeCaptcha);
+
 $("af").addEventListener("submit", async e => {
   e.preventDefault();
+  let token = "";
+  if (K.formularKey) {
+    ladeCaptcha();
+    token = captchaStand === "bereit" ? hcaptcha.getResponse(captcha) : "";
+    if (!token) { $("ok").textContent = "Bitte zuerst das Captcha über dem Knopf bestätigen."; return; }
+  }
   const d = $("fdatum").value.split("-").reverse().join(".") || "offen";
   const daten = { Name: $("fname").value, "E-Mail": $("fmail").value, "Verein/Betrieb/Paar": $("fverein").value || "-", Anlass: $("fanlass").value, Datum: d, Wunsch: $("fart").value, Nachricht: $("ftext").value || "-" };
   if (K.formularKey) {
@@ -91,13 +115,13 @@ $("af").addEventListener("submit", async e => {
     try {
       const r = await fetch("https://api.web3forms.com/submit", {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: K.formularKey, subject: `Videoanfrage: ${daten.Anlass}`, from_name: "#Eifach Bünzli", replyto: daten["E-Mail"], botcheck: $("fweb").checked, ...daten })
+        body: JSON.stringify({ access_key: K.formularKey, subject: `Videoanfrage: ${daten.Anlass}`, from_name: "#Eifach Bünzli", replyto: daten["E-Mail"], botcheck: $("fweb").checked, "h-captcha-response": token, ...daten })
       });
       if (!r.ok || !(await r.json()).success) throw 0;
       $("af").reset(); $("ok").textContent = "Danke, eure Anfrage ist angekommen. Ihr bekommt die Antwort per E-Mail.";
       return;
     } catch { $("ok").textContent = "Das Senden hat nicht geklappt. Eure Angaben sind noch da, versucht es bitte nochmals."; return; }
-    finally { $("senden").disabled = false; }
+    finally { $("senden").disabled = false; hcaptcha.reset(captcha); }
   }
   try { await navigator.clipboard.writeText(Object.entries(daten).map(x => x.join(": ")).join("\n")); $("ok").textContent = "Anfrage kopiert. Das direkte Senden folgt bald."; }
   catch { $("ok").textContent = "Das direkte Senden folgt bald."; }

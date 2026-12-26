@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://api.web3forms.com; frame-src https://www.instagram.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com; img-src 'self' data:; font-src 'self'; connect-src https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; frame-src https://www.instagram.com https://hcaptcha.com https://*.hcaptcha.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>#Eifach Bünzli</title>
 <meta name="claude:search" content="Website für kurze, persönliche AI-Videos auf Schweizerdeutsch für Vereine, Beizen, Hochzeiten und Geburtstage. Besucher ziehen einen Lachregler, bis die gezeichnete Nachbarin am Fenster reagiert. Dazu Beispielvideos von Instagram, Preise als Einzahlungsschein, eine Hausordnung und ein Anfrageformular. Rosa und Rot, nachts automatisch dunkel.">
@@ -153,6 +153,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 form label{display:block;font-weight:700}.breit{grid-column:1/-1}
 form input,form select,form textarea{display:block;width:100%;min-height:56px;margin-top:6px;padding:12px 18px;border:0;border-radius:16px;background:#fff;color:#1b0a12;color-scheme:light;font:500 18px Schibsted,sans-serif}
+#captcha:empty{display:none}#captcha{min-height:78px}
 #ok{min-height:28px;margin-top:12px;overflow-wrap:anywhere}
 @media(max-width:820px){.anfrage .w{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
 footer{background:#1b0a12;color:#fff;padding-block:44px}footer .w{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 40px}
@@ -165,6 +166,7 @@ footer b{font:850 clamp(30px,5vw,64px)/1 Anybody,sans-serif;font-stretch:88%;let
 <label class="breit" for="fart">Was darf es sein?<select id="fart"><option>Weiss ich noch nicht</option></select></label>
 <label class="breit" for="ftext">Worüber lacht ihr?<textarea id="ftext" rows="4"></textarea></label>
 <input class="falle" id="fweb" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="breit" id="captcha"></div>
 <div class="breit"><button class="btn" id="senden">Anfrage kopieren</button><p id="ok" role="status"></p></div></form></div></section>
 </main>
 <footer><div class="w"><b>Bitte Türe leise schliessen</b><p><a class="ig" href="https://www.instagram.com/eifachbuenzli/" rel="noopener">Instagram: @eifachbuenzli</a><br><span id="imp"></span></p></div></footer>

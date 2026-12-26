@@ -1,6 +1,7 @@
 // Hier passt du alles an, was sich ändert.
 window.STOROLAB = {
   formularKey: "0c7f9e5e-d8d8-4749-9420-0a2a82e20dce",   // Öffentlicher Access Key von web3forms.com. Leitet Anfragen weiter, ohne die E-Mail-Adresse zu zeigen.
+  captchaKey: "50b2fe65-b00b-4b9e-ad62-3ba471098be2",    // Öffentlicher hCaptcha-Schlüssel von Web3Forms (Gratis-Plan)
   impressum: "eifachbuenzli@gmail.com",   // Steht öffentlich im Footer
   // Pakete: "preis" gross auf dem Einzahlungsschein, "knopf" in der Auswahl, "zusatz" direkt unter dem Preis
   pakete: [
