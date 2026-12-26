@@ -83,7 +83,7 @@ const bild = ["111111100101001111111", "100000101100101000001", "101110100011001
 $("qr").innerHTML = bild.map((z, y) => [...z].map((c, x) => +c ? `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>` : "").join("")).join("");
 
 // Anfrage: geht über den Formulardienst an uns. Ohne Key oder bei einem Fehler lässt sich der Text kopieren.
-if (K.formularKey) { $("senden").textContent = "Anfrage senden"; $("dienst").hidden = false; }
+if (K.formularKey) $("senden").textContent = "Anfrage senden";
 $("af").addEventListener("submit", async e => {
   e.preventDefault();
   const d = $("fdatum").value.split("-").reverse().join(".") || "offen";
