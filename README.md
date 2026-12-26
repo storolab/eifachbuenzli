@@ -7,8 +7,8 @@ Statische Website, kein Build nötig.
 2. **Settings → Pages → Deploy from a branch → main / (root) → Save**.
 
 ## Anpassen
-- `config.js`: Formular-Key, Impressum, Beispielvideos
-- `index.html`: Texte und Preise
+- `config.js`: Formular-Key, Impressum, Pakete und Preise, Beispielvideos
+- `index.html`: Texte
 
 ## Video einbauen
 1. Auf Instagram den Link des Reels kopieren. Der Teil nach `/reel/` ist die Kennung.

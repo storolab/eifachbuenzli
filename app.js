@@ -67,9 +67,18 @@ film.addEventListener("click", e => { if (e.target === film) film.close(); });
 $("film-zu").addEventListener("click", () => film.close());
 $("strip").addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === $("strip")) { e.preventDefault(); $("strip").scrollBy({ left: d * 340, behavior: "smooth" }); } });
 
-// Preis
-const angebot = [["ab CHF 150", "20 bis 30 Sekunden Video, eigene Idee, eine Korrekturrunde"], ["ab CHF 250", "Video, eigenes Lied auf Mundart, eine Korrekturrunde"]];
-document.querySelectorAll("[name=p]").forEach(r => r.addEventListener("change", () => { [$("betrag").textContent, $("drin").textContent] = angebot[r.value]; $("fart").selectedIndex = r.value; }));
+// Pakete
+const zeigePaket = i => {
+  const p = K.pakete[i];
+  $("betrag").textContent = p.preis; $("zusatz").textContent = p.zusatz; $("drin").textContent = p.drin; $("fart").selectedIndex = i;
+};
+K.pakete.forEach((p, i) => {
+  const l = document.createElement("label"), r = document.createElement("input"), n = document.createElement("span"), b = document.createElement("b");
+  r.type = "radio"; r.name = "paket"; r.checked = !i; r.addEventListener("change", () => zeigePaket(i));
+  n.textContent = p.name; b.textContent = p.knopf; l.append(r, n, b); $("pakete").append(l);
+  $("fart").insertBefore(new Option(p.name), $("fart").lastElementChild);
+});
+zeigePaket(0);
 const bild = ["111111100101001111111", "100000101100101000001", "101110100011001011101", "101110101010101011101", "101110100110101011101", "100000101001001000001", "111111101010101111111", "000000000110000000000", "101001100000001100101", "010010111000011101010", "110100101000010100110", "001010000000000001011", "100101000000000010100", "011000111111111001101", "000000110000011011010", "111111100000001001101", "100000101000010110010", "101110100111100101101", "101110101011011010011", "100000100101101101000", "111111101011010011011"];
 $("qr").innerHTML = bild.map((z, y) => [...z].map((c, x) => +c ? `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>` : "").join("")).join("");
 
@@ -96,6 +105,7 @@ $("af").addEventListener("submit", async e => {
   catch { $("ok").textContent = "Das direkte Senden folgt bald."; }
 });
 
-const i = K.impressum;
-$("imp").textContent = [i.name, i.adresse].filter(Boolean).join(", ") || "Impressum folgt";
+const mail = document.createElement("a");
+mail.href = `mailto:${K.impressum}`; mail.textContent = K.impressum;
+$("imp").append("Impressum: #Eifach Bünzli, ", mail);
 }
