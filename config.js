@@ -8,12 +8,13 @@ window.STOROLAB = {
   instagram: "eifachbuenzli",
   // Beispielvideos vom Instagram-Kanal. "reel" ist der Teil aus dem Link: instagram.com/reel/HIER/
   // Titelbild in den Ordner "bilder" legen, Name = reel + ".jpg". Reihenfolge und Anzahl sind frei.
+  // Nur Reels mit Original-Audio laufen direkt auf der Seite. Mit Instagram-Musik öffnen sie sich auf Instagram.
   beispiele: [
     { reel: "DhGLT79R6Kh", titel: "Gemeindeversammlung" },
-    { reel: "Dhaoi-5hIY5", titel: "In der Beiz" },
-    { reel: "DcMmVE7RB5x", titel: "Auf dem Balkon" },
-    { reel: "DhNJ0iihZqd", titel: "Beim Schneeschaufeln" },
     { reel: "DhF7K-JRBjX", titel: "Auf dem Dorfplatz" },
+    { reel: "DcMmVE7RB5x", titel: "Auf dem Balkon" },
+    { reel: "DhKW5zZNnCH", titel: "Auf der Piste" },
+    { reel: "DgQa7BAB0NH", titel: "In der Küche" },
     { reel: "DhLZ2LWRF-z", titel: "In den Nachrichten" }
   ]
 };
