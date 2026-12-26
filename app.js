@@ -1,0 +1,98 @@
+{
+const K = window.STOROLAB, $ = id => document.getElementById(id);
+
+// Hausruhe: Schweizer Zeit bestimmt Uhr, Nachtmodus und was die Nachbarin sagt
+const zeit = () => {
+  const t = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Zurich", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(p => [p.type, p.value]));
+  const min = +t.hour * 60 + +t.minute;
+  return { text: `${t.hour}:${t.minute}`, min, sonntag: t.weekday === "Sun", nacht: min >= 1320 || min < 420, mittag: min >= 720 && min < 780 };
+};
+let vonHand = null;
+const istNacht = () => vonHand ?? zeit().nacht;
+const uhr = () => {
+  const z = zeit(), bis = (z.min < 720 ? 720 : 1320) - z.min, h = Math.floor(bis / 60), m = bis % 60;
+  const rest = [h && `${h} Std.`, m && `${m} Min.`].filter(Boolean).join(" ");
+  $("uhr").innerHTML = istNacht() ? `${z.text}, Nachtruhe` : z.mittag ? `${z.text}, Mittagsruhe` : z.nacht ? `${z.text}, Tagbetrieb` : `${z.text}, noch ${rest}<i style="font-style:normal"> laut lachen</i>`;
+  document.documentElement.classList.toggle("nacht", istNacht());
+};
+$("uhr").addEventListener("click", () => { vonHand = !istNacht(); uhr(); lachen(); });
+
+// Geranien
+let g = "";
+for (let i = 0; i < 11; i++) { const x = 118 + i * 28.5, y = 350 - (i % 3) * 9; g += `<circle cx="${x}" cy="362" r="19" fill="#0a8a60"/><circle cx="${x}" cy="${y}" r="15" fill="${i % 2 ? "#f3201a" : "#ff4f7d"}"/><circle cx="${x + 9}" cy="${y - 10}" r="9" fill="${i % 2 ? "#ff5a4a" : "#f3201a"}"/>`; }
+$("ger").innerHTML = g;
+
+// Lachregler
+const stufen = ["Bibliothek", "Zimmerlautstärke", "Treppenhaus", "Ganzes Quartier", "Bis ins Nachbardorf"];
+let letzte = "";
+function lachen() {
+  const v = +$("laut").value / 100, s = v < .12 ? 0 : v < .4 ? 1 : v < .68 ? 2 : v < .93 ? 3 : 4, z = zeit();
+  const mahnung = istNacht() ? "S isch Nachtrueh!" : z.mittag ? "S isch Mittagsrueh!" : z.sonntag ? "Am Sunntig?!" : "Gaht’s no?";
+  const satz = ["", "Hallo?", mahnung, "Ich lüte de Verwaltig aa!", "Hahaha, das isch ja de Hansruedi!"][s];
+  $("fenster").dataset.s = s;
+  if (satz !== letzte) $("sagt").textContent = letzte = satz;
+  $("stufe").textContent = stufen[s];
+  $("laut").setAttribute("aria-valuetext", stufen[s]);
+  const auf = Math.min(1, Math.max(0, (v - .08) / .4)), x = 1 - 1.85 * auf;
+  $("ll").style.transform = $("lr").style.transform = `scaleX(${x})`;
+  $("frau").style.transform = `translateY(${150 * (1 - Math.min(1, v / .5)) - 14 * Math.max(0, v - .5) * 2}px)`;
+  const ha = $("ha"), n = 2 + Math.round(v * 4), wort = (s ? "ha" : "hi").repeat(n);
+  if (ha.textContent !== wort) ha.innerHTML = [...wort].map(c => `<span>${c}</span>`).join("");
+  ha.style.fontWeight = Math.round(200 + 700 * v); ha.style.fontStretch = `${50 + 100 * v}%`; ha.style.fontSize = "100px"; ha.classList.remove("laut");
+  const breit = [...ha.children].reduce((a, e) => a + e.getBoundingClientRect().width, 0);
+  ha.style.fontSize = Math.min(ha.clientWidth / breit * 97, ha.clientHeight * (.55 + .75 * v)) + "px";
+  if (ha.scrollWidth > ha.clientWidth) ha.style.fontSize = parseFloat(ha.style.fontSize) * ha.clientWidth / ha.scrollWidth * .97 + "px";
+  ha.classList.toggle("laut", s > 2);
+}
+$("laut").addEventListener("input", lachen);
+addEventListener("resize", lachen);
+uhr(); lachen(); document.fonts.load("800 40px Anybody").then(() => requestAnimationFrame(lachen));
+setInterval(uhr, 20000);
+
+// Videos: Datei, sobald eine eingetragen ist, sonst Testbild
+const farben = [["#ffc62b", "#ffb9d3", "#f3201a", "#08704e", "#6b3df0"], ["#ffc62b", "#f3201a", "#ffb9d3", "#fff", "#08704e"], ["#6b3df0", "#ffb9d3", "#fff", "#ffc62b", "#f3201a"], ["#08704e", "#ffc62b", "#f3201a", "#ffb9d3", "#6b3df0"]];
+K.beispiele.forEach((b, i) => {
+  const f = document.createElement("figure"), r = document.createElement("div"), c = document.createElement("figcaption"), h = document.createElement("h3"), p = document.createElement("p");
+  f.className = "film";
+  if (b.datei) {
+    const v = document.createElement("video");
+    v.src = b.datei; v.controls = true; v.playsInline = true; v.preload = "metadata"; v.setAttribute("aria-label", b.titel);
+    v.addEventListener("play", () => document.querySelectorAll("video").forEach(o => o !== v && o.pause()));
+    r.append(v);
+  } else r.innerHTML = `<div class="balken">${farben[i % 4].map(x => `<i style="background:${x}"></i>`).join("")}</div><div class="pause">Sendepause<small>Hier läuft bald ein Video</small></div>`;
+  h.textContent = b.titel; p.textContent = b.text; c.append(h, p); f.append(r, c); $("strip").append(f);
+});
+$("strip").addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === $("strip")) { e.preventDefault(); $("strip").scrollBy({ left: d * 340, behavior: "smooth" }); } });
+
+// Preis
+const angebot = [["ab CHF 150", "20 bis 30 Sekunden Video, eigene Idee, eine Korrekturrunde"], ["ab CHF 250", "Video, eigenes Lied auf Mundart, eine Korrekturrunde"]];
+document.querySelectorAll("[name=p]").forEach(r => r.addEventListener("change", () => { [$("betrag").textContent, $("drin").textContent] = angebot[r.value]; $("fart").selectedIndex = r.value; }));
+const bild = ["111111100101001111111", "100000101100101000001", "101110100011001011101", "101110101010101011101", "101110100110101011101", "100000101001001000001", "111111101010101111111", "000000000110000000000", "101001100000001100101", "010010111000011101010", "110100101000010100110", "001010000000000001011", "100101000000000010100", "011000111111111001101", "000000110000011011010", "111111100000001001101", "100000101000010110010", "101110100111100101101", "101110101011011010011", "100000100101101101000", "111111101011010011011"];
+$("qr").innerHTML = bild.map((z, y) => [...z].map((c, x) => +c ? `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>` : "").join("")).join("");
+
+// Anfrage: geht über den Formulardienst an uns. Ohne Key oder bei einem Fehler lässt sich der Text kopieren.
+if (K.formularKey) { $("senden").textContent = "Anfrage senden"; $("dienst").hidden = false; }
+$("af").addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = $("fdatum").value.split("-").reverse().join(".") || "offen";
+  const daten = { Name: $("fname").value, "E-Mail": $("fmail").value, "Verein/Betrieb/Paar": $("fverein").value || "-", Anlass: $("fanlass").value, Datum: d, Wunsch: $("fart").value, Nachricht: $("ftext").value || "-" };
+  if (K.formularKey) {
+    $("senden").disabled = true; $("ok").textContent = "Wird gesendet …";
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: K.formularKey, subject: `Videoanfrage: ${daten.Anlass}`, from_name: "#Eifach Bünzli", replyto: daten["E-Mail"], botcheck: $("fweb").checked, ...daten })
+      });
+      if (!r.ok || !(await r.json()).success) throw 0;
+      $("af").reset(); $("ok").textContent = "Danke, eure Anfrage ist angekommen. Ihr bekommt die Antwort per E-Mail.";
+      return;
+    } catch { $("ok").textContent = "Das Senden hat nicht geklappt. Eure Angaben sind noch da, versucht es bitte nochmals."; return; }
+    finally { $("senden").disabled = false; }
+  }
+  try { await navigator.clipboard.writeText(Object.entries(daten).map(x => x.join(": ")).join("\n")); $("ok").textContent = "Anfrage kopiert. Das direkte Senden folgt bald."; }
+  catch { $("ok").textContent = "Das direkte Senden folgt bald."; }
+});
+
+const i = K.impressum;
+$("imp").textContent = [i.name, i.adresse].filter(Boolean).join(", ") || "Impressum folgt";
+}
