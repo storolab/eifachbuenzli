@@ -12,7 +12,7 @@ const istNacht = () => vonHand ?? zeit().nacht;
 const uhr = () => {
   const z = zeit(), bis = (z.min < 720 ? 720 : 1320) - z.min, h = Math.floor(bis / 60), m = bis % 60;
   const rest = [h && `${h} Std.`, m && `${m} Min.`].filter(Boolean).join(" ");
-  $("uhr").innerHTML = istNacht() ? `${z.text}, Nachtruhe` : z.mittag ? `${z.text}, Mittagsruhe` : z.nacht ? `${z.text}, Tagbetrieb` : `${z.text}, noch ${rest}<i style="font-style:normal"> laut lachen</i>`;
+  $("uhr").innerHTML = istNacht() ? `${z.text}, Nachtruhe` : z.mittag ? `${z.text}, Mittagsruhe` : z.nacht ? `${z.text}, Tagbetrieb` : `${z.text}<i style="font-style:normal">, noch ${rest} laut lachen</i>`;
   document.documentElement.classList.toggle("nacht", istNacht());
 };
 $("uhr").addEventListener("click", () => { vonHand = !istNacht(); uhr(); lachen(); });
