@@ -13,6 +13,7 @@ window.STOROLAB = {
   // Beispielvideos vom Instagram-Kanal. "reel" ist der Teil aus dem Link: instagram.com/reel/HIER/
   // Titelbild in den Ordner "bilder" legen, Name = reel + ".jpg". Reihenfolge und Anzahl sind frei.
   // Nur Reels mit Original-Audio laufen direkt auf der Seite. Mit Instagram-Musik öffnen sie sich auf Instagram.
+  vorne: "DhGLT79R6Kh",   // Dieses Video steht gross zuoberst
   beispiele: [
     { reel: "DhNJ0iihZqd", titel: "Beim Schneeschaufeln" },
     { reel: "DcRMuZwN9uC", titel: "Im Militär" },
