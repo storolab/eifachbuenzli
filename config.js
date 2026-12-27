@@ -5,7 +5,7 @@ window.STOROLAB = {
   impressum: "eifachbuenzli@gmail.com",   // Steht öffentlich im Footer
   // Pakete: "preis" gross auf dem Einzahlungsschein, "knopf" in der Auswahl, "zusatz" direkt unter dem Preis
   pakete: [
-    { name: "Clip",               knopf: "CHF 150",    preis: "CHF 150",    zusatz: "Einführungspreis für die ersten 5 Aufträge, danach CHF 250", drin: "15 bis 30 Sekunden, eigene Idee, Entwurf und eine Überarbeitung" },
+    { name: "Clip",               knopf: "CHF 150",    preis: "CHF 150",    zusatz: "Einführungspreis für die ersten 5 Aufträge, danach CHF 250", drin: "15 bis 30 Sekunden, eigene Idee, Entwurf und einmalige Überarbeitung" },
     { name: "Clip + personalisierter Song",      knopf: "CHF 390",    preis: "CHF 390",    zusatz: "", drin: "Alles vom Clip, dazu ein persönliches Lied auf Mundart" },
     { name: "Firmen", knopf: "auf Anfrage", preis: "Auf Anfrage", zusatz: "", drin: "Alles vom Clip, dazu die Nutzung für eure Werbung" }
   ],
