@@ -14,11 +14,13 @@ window.STOROLAB = {
   // Titelbild in den Ordner "bilder" legen, Name = reel + ".jpg". Reihenfolge und Anzahl sind frei.
   // Nur Reels mit Original-Audio laufen direkt auf der Seite. Mit Instagram-Musik öffnen sie sich auf Instagram.
   beispiele: [
-    { reel: "DhGLT79R6Kh", titel: "Gemeindeversammlung" },
-    { reel: "DhF7K-JRBjX", titel: "Auf dem Dorfplatz" },
+    { reel: "DhNJ0iihZqd", titel: "Beim Schneeschaufeln" },
+    { reel: "DcRMuZwN9uC", titel: "Im Militär" },
+    { reel: "DhGLT79R6Kh", titel: "Gemeinde\u00adversammlung" },
     { reel: "DcMmVE7RB5x", titel: "Auf dem Balkon" },
-    { reel: "DhKW5zZNnCH", titel: "Auf der Piste" },
-    { reel: "DgQa7BAB0NH", titel: "In der Küche" },
-    { reel: "DhLZ2LWRF-z", titel: "In den Nachrichten" }
+    { reel: "DhF7K-JRBjX", titel: "Auf dem Dorfplatz" },
+    { reel: "DcWhzIFNQ3m", titel: "In Bern nur no Tempo 20" },
+    { reel: "Dhaoi-5hIY5", titel: "In der Beiz" },
+    { reel: "DhKW5zZNnCH", titel: "Auf der Piste" }
   ]
 };

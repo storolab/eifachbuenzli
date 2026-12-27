@@ -54,7 +54,7 @@ const film = $("film"), igLink = id => `https://www.instagram.com/reel/${id}/`;
 document.querySelectorAll(".ig").forEach(a => { a.href = `https://www.instagram.com/${K.instagram}/`; });
 K.beispiele.forEach(b => {
   const k = document.createElement("button"), r = document.createElement("span"), i = document.createElement("img"), t = document.createElement("strong");
-  k.className = "film"; k.type = "button"; r.className = "bild"; i.src = `bilder/${b.reel}.jpg`; i.alt = ""; i.loading = "lazy"; t.textContent = b.titel;
+  k.className = "film"; k.type = "button"; r.className = "bild"; i.src = `bilder/${b.reel}.jpg`; i.alt = ""; i.loading = "lazy"; i.onerror = () => { r.classList.add("leer"); r.textContent = "#Eifach Bünzli"; }; t.textContent = b.titel;
   k.setAttribute("aria-label", `Video abspielen: ${b.titel}`); r.append(i); k.append(r, t); $("strip").append(k);
   k.addEventListener("click", () => {
     const f = document.createElement("iframe");
@@ -65,7 +65,6 @@ K.beispiele.forEach(b => {
 film.addEventListener("close", () => $("rahmen").replaceChildren());
 film.addEventListener("click", e => { if (e.target === film) film.close(); });
 $("film-zu").addEventListener("click", () => film.close());
-$("strip").addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === $("strip")) { e.preventDefault(); $("strip").scrollBy({ left: d * 340, behavior: "smooth" }); } });
 
 // Pakete
 const zeigePaket = i => {
