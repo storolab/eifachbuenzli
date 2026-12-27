@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com; img-src 'self' data:; font-src 'self'; connect-src https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; frame-src https://www.instagram.com https://hcaptcha.com https://*.hcaptcha.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>#Eifach Bünzli</title>
-<meta name="claude:search" content="Website für kurze, persönliche AI-Videos auf Schweizerdeutsch für Vereine, Beizen, Hochzeiten und Geburtstage. Besucher ziehen einen Lachregler, bis die gezeichnete Nachbarin am Fenster reagiert. Dazu Beispielvideos von Instagram, Preise als Einzahlungsschein, eine Hausordnung und ein Anfrageformular. Rosa und Rot, nachts automatisch dunkel.">
+<meta name="claude:search" content="Website für kurze, persönliche AI-Videos auf Schweizerdeutsch für Vereine, Beizen, Hochzeiten und Geburtstage. Besucher ziehen einen Lachregler, bis die gezeichnete Nachbarin am Fenster reagiert. Dazu Beispielvideos von Instagram, Preise als Einzahlungsschein, eine Hausordnung, häufige Fragen und ein Anfrageformular. Rosa und Rot, nachts automatisch dunkel.">
 <meta name="description" content="Kurze, persönliche AI-Videos und Songs auf Schweizerdeutsch für Vereine, Beizen, Hochzeiten und Geburtstage.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -52,10 +52,10 @@ input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:9px;b
 input[type=range]::-moz-range-track{height:14px;border-radius:9px;background:var(--ink)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:50px;height:50px;margin-top:-18px;border-radius:50%;border:7px solid var(--ink);background:var(--rot)}
 input[type=range]::-moz-range-thumb{width:36px;height:36px;border-radius:50%;border:7px solid var(--ink);background:var(--rot)}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:20px}.hero p{margin:14px 0 18px;font-size:18px}.fenster svg{max-height:300px}nav{flex-wrap:wrap;gap:0 20px}nav #uhr{margin-right:0;margin-left:auto;padding:6px 12px;font-size:14px}nav #uhr i{display:none}#sagt{font-size:16px;max-width:150px;padding:9px 14px}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:20px}.hero p{margin:14px 0 18px;font-size:18px}.fenster svg{max-height:300px}nav{flex-wrap:wrap;gap:0 20px}nav #uhr{margin-right:0;margin-left:auto;padding:6px 12px;font-size:14px}nav #uhr i{display:none}nav::before{content:"";flex-basis:100%;order:1}nav a{order:2}#sagt{font-size:16px;max-width:150px;padding:9px 14px}}
 </style>
 <header class="haus"><div class="w">
-<nav aria-label="Hauptnavigation"><b>#EB</b><button id="uhr" type="button" title="Tag und Nacht umschalten">Hausruhe</button><a href="#videos">Videos</a><a href="#preis">Preis</a><a href="#anfrage">Anfrage</a></nav>
+<nav aria-label="Hauptnavigation"><b>#EB</b><button id="uhr" type="button" title="Tag und Nacht umschalten">Hausruhe</button><a href="#videos">Videos</a><a href="#preis">Preis</a><a href="#fragen">Fragen</a><a href="#anfrage">Anfrage</a></nav>
 <div class="hero">
 <div><h1>#Eifach Bünzli</h1>
 <p class="lead">Videos, bei denen sogar die Nachbarin lacht</p>
@@ -147,6 +147,29 @@ section{padding-block:clamp(64px,9vw,128px)}
 <li><h3>Reklamieren ist erlaubt</h3><p>Eine Überarbeitung ist dabei. Eine komplett neue Idee ist ein neuer Auftrag.</p></li>
 <li><h3>Gelacht wird mit den Leuten</h3><p>Echte Personen kommen nur vor, wenn sie einverstanden sind. Bei Kindern entscheiden die Eltern.</p></li>
 <li><h3>AI wird nicht versteckt</h3><p>Alle Videos und Songs entstehen mit AI. Das sagen wir auch.</p></li></ol></div></section>
+
+<style>
+.fragen{background:#ffc62b;color:#1b0a12}.fragen .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 56px}
+.fragen h2+p{margin-top:20px;max-width:22em}
+.fragen details{border-top:3px solid #1b0a12}.fragen details:last-child{border-bottom:3px solid #1b0a12}
+.fragen summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;padding:16px 0;font-size:21px;font-weight:750;line-height:1.25;cursor:pointer;list-style:none}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"";flex:none;width:34px;height:34px;background:linear-gradient(currentColor,currentColor) center/20px 4px no-repeat,linear-gradient(currentColor,currentColor) center/4px 20px no-repeat;transition:transform .25s}
+.fragen details[open] summary::after{transform:rotate(45deg)}
+.fragen details p{max-width:38em;padding:0 54px 24px 0}.fragen :focus-visible{outline-color:#1b0a12}
+@media(max-width:820px){.fragen .w{grid-template-columns:minmax(0,1fr)}.fragen summary{font-size:19px}.fragen details p{padding-right:0}}
+</style>
+<section id="fragen" class="fragen"><div class="w"><div><h2>Häufige Fragen</h2><p>Deine Frage ist nicht dabei? Dann <a href="#anfrage">läute kurz</a>.</p></div>
+<div>
+<details><summary>Was brauchst du von uns, und wie läuft es ab?</summary><p>Drei Sätze reichen: Anlass, Datum, Motto und wie frech oder familienfreundlich der Humor sein darf. Gerne auch euer Logo oder den Flyer. Danach klären wir kurz die Richtung, ihr bekommt den Entwurf, und eine Überarbeitung ist inklusive.</p></details>
+<details><summary>Wie lange dauert es?</summary><p>In der Regel 3 bis 5 Tage, sobald ihr die Idee freigegeben habt. Wenn es eilt, gibt es Express mit 50&nbsp;% Zuschlag.</p></details>
+<details><summary>Gibt es eine Rechnung für die Vereinskasse?</summary><p>Ja, eine saubere Rechnung oder Quittung für die Kassierin, zahlbar per Überweisung oder TWINT. 50&nbsp;% vor dem Start und 50&nbsp;% bei der Lieferung.</p></details>
+<details><summary>Dürfen wir das überall posten, und wie ist es mit Musikrechten?</summary><p>Ja, ihr könnt den Clip auf Instagram, TikTok, Facebook, WhatsApp, eurer Website und am Anlass selbst zeigen. Die Musik wird neu erstellt, es läuft kein geschützter Chart-Hit. So vermeidet ihr die üblichen Musik-Sperren auf Social Media.</p></details>
+<details><summary>In welchem Format bekommen wir das Video?</summary><p>Als MP4 im Hochformat (9:16) für Reels, TikTok und WhatsApp-Status. Auf Wunsch auch im Querformat (16:9) für Beamer oder Website.</p></details>
+<details><summary>Was, wenn uns der erste Entwurf nicht gefällt?</summary><p>Genau dafür stimmen wir die Idee vorher kurz ab, und eine Überarbeitung von Text, Szenen oder Timing ist im Fixpreis dabei. Erst eine komplett neue Grundidee wäre ein neuer Auftrag.</p></details>
+<details><summary>Kommen echte Leute aus dem Verein vor?</summary><p>Nur, wenn alle gezeigten Personen ausdrücklich einverstanden sind, bei Kindern die Eltern. Sonst spielen passende, erfundene Figuren zum Motto mit.</p></details>
+<details><summary>Kannst du am Schluss einen Sponsor einblenden?</summary><p>Ja, ein kurzes «Präsentiert von …» mit Logo am Ende ist kein Problem und schnell drin.</p></details>
+</div></div></section>
 
 <style>
 .anfrage{background:var(--wand);transition:background .5s}.anfrage .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px}
